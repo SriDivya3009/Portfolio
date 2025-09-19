@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sri Divya Molli | Portfolio</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+
+  <style>
+    :root {
+      --bg: #181d36;
+      --bg-elev: #1c223c;
+      --text: #e2e6f3;
+      --muted: #7c8ab3;
+      --primary: #6c5ce7;
+      --accent: #00e5ff;
+      --ring: rgba(108, 92, 231, 0.7);
+      --card: 0 10px 30px rgba(2, 8, 23, 0.16);
+    }
+    body.dark {
+      --bg: #0b1120;
+      --bg-elev: #131824;
+      --text: #e5e7eb;
+      --muted: #a4b6d1;
+    }
+    html, body {
+      margin: 0;
+      font-family: Poppins, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      scroll-behavior: smooth;
+    }
+    #vanta-bg {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: -1;
+    }
+    #overlay {
+      position: fixed; inset: 0;
+      background: rgba(24,29,54,0.78);
+      backdrop-filter: blur(8px);
+      z-index: -1;
+    }
+    .container { max-width: 1100px; margin: auto; padding: 20px; }
+
+    /* Navbar */
+    .nav { position: sticky; top: 0; background: var(--bg-elev); padding: 10px; border-radius: 10px; display: flex; align-items: center; justify-content: space-between; z-index: 10; }
+    .nav__links { display: flex; gap: 15px; flex-wrap: wrap; }
+    .nav__links a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+      position: relative;
+      transition: all 0.3s;
+    }
+    .nav__links a::after {
+      content: "";
+      position: absolute;
+      left: 0; bottom: -4px;
+      width: 0%; height: 3px;
+      background: var(--accent);
+      transition: width 0.3s;
+      box-shadow: 0 0 12px var(--accent);
+    }
+    .nav__links a:hover::after { width: 100%; }
+    .nav__links a:hover { color: var(--accent); text-shadow: 0 0 15px var(--accent); }
+
+    .icon-btn { border: none; background: var(--bg-elev); color: var(--text); padding: 8px 12px; border-radius: 8px; cursor: pointer; }
+
+    /* Hero */
+    .hero { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; margin: 40px 0; gap: 20px; }
+    .hero h1 { font-size: 2.5rem; animation: glowText 3s infinite alternate; }
+    .hero p { color: var(--muted); }
+    .cta { display: flex; gap: 15px; margin-top: 15px; flex-wrap: wrap; }
+    .btn { background: linear-gradient(135deg, var(--primary), var(--accent)); color: white; padding: 10px 20px; border: none; border-radius: 10px; text-decoration: none; font-weight: 600; transition: 0.3s; }
+    .btn.outline { background: transparent; border: 2px solid var(--accent); color: var(--accent); }
+    .btn:hover { box-shadow: 0 0 20px var(--accent), 0 0 30px var(--accent); }
+
+    section { margin-bottom: 40px; padding: 20px; background: var(--bg-elev); border-radius: 10px; }
+    .section-title {
+      margin-bottom: 15px;
+      position: relative;
+      display: inline-block;
+      font-size: 1.5rem;
+      animation: glowPulse 2s infinite alternate;
+    }
+    .section-title::after {
+      content: "";
+      position: absolute;
+      left: 0; bottom: -5px;
+      width: 100%; height: 4px;
+      background: var(--accent);
+      box-shadow: 0 0 15px var(--accent), 0 0 30px var(--accent);
+      animation: glowLine 2s infinite alternate;
+    }
+
+    @keyframes glowPulse {
+      from { text-shadow: 0 0 5px var(--accent); }
+      to { text-shadow: 0 0 20px var(--accent), 0 0 40px var(--accent); }
+    }
+    @keyframes glowLine {
+      from { box-shadow: 0 0 5px var(--accent); }
+      to { box-shadow: 0 0 20px var(--accent), 0 0 40px var(--accent); }
+    }
+    @keyframes glowText {
+      from { text-shadow: 0 0 10px var(--accent); }
+      to { text-shadow: 0 0 25px var(--accent), 0 0 40px var(--accent); }
+    }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+    .chip { background: var(--bg); padding: 8px 12px; border-radius: 20px; font-size: 14px; transition: 0.3s; }
+    .chip:hover { box-shadow: 0 0 10px var(--accent); transform: scale(1.05); }
+    .card { background: var(--bg); padding: 15px; border-radius: 10px; margin: 10px 0; transition: 0.3s; }
+    .card:hover { transform: translateY(-5px); box-shadow: 0 0 15px var(--accent); }
+    .timeline .item { margin: 15px 0; }
+    .social-icons { display: flex; gap: 15px; font-size: 1.5rem; margin-top: 10px; }
+    .social-icons a { transition: 0.3s; }
+    .social-icons a:hover { color: var(--accent); text-shadow: 0 0 10px var(--accent); }
+    footer { text-align: center; padding: 20px; color: var(--muted); }
+
+    /* ✅ Square image style (full face visible) */
+    .avatar { flex-shrink: 0; }
+    .profile-img {
+      width: 200px;
+      height: 200px;
+      border-radius: 20px;
+      object-fit: contain;
+      background-color: var(--bg);
+      box-shadow: 0 0 15px var(--accent), 0 0 30px var(--accent);
+      animation: glowPulse 3s infinite alternate;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .hero { flex-direction: column; text-align: center; }
+      .hero h1 { font-size: 2rem; }
+      .nav { flex-wrap: wrap; justify-content: center; }
+      .nav__links { justify-content: center; flex-wrap: wrap; }
+      .cta { justify-content: center; }
+    }
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 1.6rem; }
+      .profile-img { width: 150px; height: 150px; }
+      section { padding: 15px; }
+      .btn { padding: 8px 15px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="vanta-bg"></div>
+  <div id="overlay"></div>
+
+  <div class="container">
+    <!-- Nav -->
+    <div class="nav">
+      <div class="brand"><strong>Divya Portfolio</strong></div>
+      <div class="nav__links">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <button id="themeToggle" class="icon-btn">🌙</button>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <h1>Hi, I'm <span style="color: var(--accent)">Sri Divya Molli</span></h1>
+        <p>Enthusiastic Computer Science student specializing in AI & Data Science. Passionate about ML, Data Analysis & AI applications.</p>
+        <div class="cta">
+          <a class="btn" href="#projects">View Projects</a>
+          <a class="btn outline" href="#contact">Contact</a>
+        </div>
+      </div>
+      <div class="avatar">
+        <img src="C:/Users/Dell/OneDrive/Desktop/portfolio/Divya.jpg" alt="Sri Divya Molli portrait" class="profile-img" />
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <h2 class="section-title">About</h2>
+      <p>I am a B.Tech student (2022–2026) in AI & Data Science at KIET, Korangi. Skilled in ML, Python, and Data Analysis. Eager for internships.</p>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience">
+      <h2 class="section-title">Experience</h2>
+      <div class="timeline">
+        <div class="item">
+          <h3>Summer of AI Internship Program</h3>
+          <p class="muted">May 2024 – Jun 2024</p>
+          <p>Worked on AI/ML projects: preprocessing, model training & evaluation using TensorFlow and scikit-learn.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <h2 class="section-title">Projects</h2>
+      <div class="card">
+        <h3>Quiz Game</h3>
+        <p>Developed an interactive quiz game to test knowledge with scoring system and objective questions.</p>
+      </div>
+      <div class="card">
+        <h3>Burnout Prediction</h3>
+        <p>Built a machine learning model to predict employee/student burnout using classification techniques.</p>
+      </div>
+    </section>
+
+    <!-- Certifications -->
+    <section id="certifications">
+      <h2 class="section-title">Certifications</h2>
+      <ul>
+        <li>AI Virtual Keyboard – Techsaksham</li>
+        <li>FMML – IIIT Hyderabad</li>
+        <li>Foundations of ML – Swecha</li>
+        <li>AICTE-Eduskill AI/ML Certifications</li>
+      </ul>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <h2 class="section-title">Skills</h2>
+      <div class="chips">
+        <span class="chip">Python</span>
+        <span class="chip">SQL</span>
+        <span class="chip">HTML</span>
+        <span class="chip">CSS</span>
+        <span class="chip">Machine Learning</span>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education">
+      <h2 class="section-title">Education</h2>
+      <div class="card"><h3>KIET (JNTUK)</h3><p>B.Tech in AI & DS (2022–2026)</p></div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <h2 class="section-title">Contact</h2>
+      <form action="https://formspree.io/f/yourFormID" method="POST" style="display:flex; flex-direction:column; gap:15px; max-width:500px;">
+        <input type="text" name="name" placeholder="Your Name" required style="padding:10px; border-radius:8px; border:none;" />
+        <input type="email" name="email" placeholder="Your Email" required style="padding:10px; border-radius:8px; border:none;" />
+        <textarea name="message" placeholder="Your Message" required style="padding:10px; border-radius:8px; border:none; min-height:120px;"></textarea>
+        <button type="submit" class="btn">Send Message</button>
+      </form>
+      <p style="margin-top:15px;">📧 <a href="mailto:sridivyamolli@gmail.com">sridivyamolli@gmail.com</a></p>
+      <p>📱 9390676729</p>
+      <div class="social-icons">
+        <a href="https://linkedin.com/" target="_blank"><i class="fab fa-linkedin"></i></a>
+        <a href="https://github.com/SriDivya3009" target="_blank"><i class="fab fa-github"></i></a>
+      </div>
+    </section>
+
+    <footer>&copy; 2025 Sri Divya Molli</footer>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+  <script>
+    VANTA.NET({ el: "#vanta-bg", mouseControls:true, touchControls:true, color:0x6c5ce7, backgroundAlpha:0 });
+    document.getElementById("themeToggle").onclick = () => {
+      document.body.classList.toggle("dark");
+    };
+  </script>
+</body>
+</html>
